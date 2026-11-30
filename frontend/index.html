@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReturnIQ - Return prediction and prevention</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">R</span><div><b>ReturnIQ</b><small>Team TRIO · Predict · Explain · Act</small></div></div>
+  <nav>
+    <button class="tab active" data-tab="predict">Order Predictor</button>
+    <button class="tab" data-tab="dash">Dashboard</button>
+  </nav>
+</header>
+
+<main id="predict" class="view">
+  <section class="panel inputs">
+    <h2>Order details</h2>
+    <div class="presets">
+      <span>Try a scenario:</span>
+      <button data-p="risky">Risky shoe order</button>
+      <button data-p="damage">Damage-prone route</button>
+      <button data-p="safe">Safe electronics</button>
+    </div>
+    <label>Category
+      <select id="category"><option>Apparel</option><option>Footwear</option><option>Electronics</option><option>Home</option></select>
+    </label>
+    <div id="sliders"></div>
+  </section>
+
+  <section class="panel result">
+    <h2>Return risk</h2>
+    <div class="gaugebox">
+      <svg viewBox="0 0 200 120" class="gauge">
+        <path d="M20 100 A80 80 0 0 1 180 100" class="g-bg"/>
+        <path id="g-fg" d="M20 100 A80 80 0 0 1 180 100" class="g-fg" pathLength="100" stroke-dasharray="0 100"/>
+      </svg>
+      <div class="gtext"><b id="prob">--%</b><span id="band" class="badge">--</span></div>
+    </div>
+    <div class="kpis">
+      <div><small>Expected cost at risk</small><b id="cost">--</b></div>
+      <div><small>Change since last edit</small><b id="delta">--</b></div>
+    </div>
+    <h3>Likely causes</h3>
+    <div id="causes"></div>
+    <h3>Top factors in this order</h3>
+    <canvas id="factorChart" height="150"></canvas>
+  </section>
+
+  <section class="panel advice">
+    <h2>AI suggestions</h2>
+    <p class="hint">Click "Simulate" to apply an action and watch the risk change. Simulated effects are estimates, to be confirmed in a pilot.</p>
+    <div id="suggestions"></div>
+  </section>
+</main>
+
+<main id="dash" class="view hidden">
+  <section class="kpi-row">
+    <div class="panel kpi"><small>Orders scored</small><b id="k1">-</b></div>
+    <div class="panel kpi"><small>High-risk flagged</small><b id="k2">-</b></div>
+    <div class="panel kpi"><small>Cost at risk (medium + high)</small><b id="k3">-</b></div>
+    <div class="panel kpi"><small>Model ROC-AUC</small><b id="k4">-</b></div>
+  </section>
+  <section class="panel"><h2>Why orders are at risk</h2><canvas id="causeChart" height="110"></canvas></section>
+  <section class="panel"><h2>Top 10 risky orders</h2>
+    <table id="tbl"><thead><tr><th>Order</th><th>Category</th><th>Price</th><th>Risk</th><th>Band</th><th>Main cause</th><th>Cost at risk</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<footer>Demo uses synthetic data. Predictions are decision support; a person reviews before any action on a customer.</footer>
+<script src="app.js"></script>
+</body>
+</html>
